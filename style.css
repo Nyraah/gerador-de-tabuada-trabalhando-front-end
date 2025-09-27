@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&family=Roboto+Mono&display=swap');
+
+/* cores principais */
+:root {
+  --roxo-escuro: #120018;
+  --roxo-nebulosa: #2a003a;
+  --lilas: #9d6cff;
+  --lilas-claro: #c9a6ff;
+  --texto: #e9e3ff;
+}
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Baloo 2', cursive;
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+
+  /* fundo nebulosa */
+  background: radial-gradient(circle at 20% 30%, rgba(157,108,255,0.15), transparent 70%),
+              radial-gradient(circle at 80% 40%, rgba(201,166,255,0.12), transparent 70%),
+              linear-gradient(180deg, var(--roxo-escuro), var(--roxo-nebulosa));
+  background-attachment: fixed;
+}
+
+/* container principal */
+.container {
+  width: 100%;
+  max-width: 680px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+h1 {
+  color: var(--lilas-claro);
+  margin-bottom: 10px;
+}
+
+p {
+  margin: 6px 0;
+}
+
+input[type=number] {
+  padding: 10px 12px;
+  border-radius: 20px;
+  border: 2px solid rgba(157,108,255,0.4);
+  background: rgba(255,255,255,0.05);
+  color: var(--texto);
+  width: 120px;
+  text-align: center;
+  font-size: 16px;
+}
+
+button#gerarBtn {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: none;
+  background: linear-gradient(90deg, var(--lilas), var(--lilas-claro));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(157,108,255,0.2);
+  transition: all .2s ease;
+}
+
+button#gerarBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(157,108,255,0.3);
+}
+
+/* resultados */
+.resultado {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* card da tabuada */
+.linha {
+  font-family: 'Roboto Mono', monospace;
+  background: linear-gradient(135deg, rgba(157,108,255,0.15), rgba(201,166,255,0.05));
+  border: 2px solid rgba(157,108,255,0.3);
+  border-radius: 999px;
+  padding: 10px 18px;
+  color: var(--texto);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all .35s ease;
+}
+
+.linha .left { font-size: 16px; }
+.linha .right { font-weight: 700; font-size: 16px; color: var(--lilas-claro); }
+
+.linha.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.linha:hover {
+  border-color: var(--lilas-claro);
+  box-shadow: 0 8px 22px rgba(157,108,255,0.25);
+}
+
+/* estrelas */
+.stars, .big-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stars {
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  opacity: 0.25;
+  animation: moveStars 60s linear infinite;
+}
+
+.big-stars {
+  background: transparent url('https://www.transparenttextures.com/patterns/tiny-cross.png') repeat;
+  opacity: 0.1;
+  animation: moveStars 120s linear infinite;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* responsivo */
+@media (max-width: 520px) {
+  .container { padding: 20px; }
+  .linha { padding: 12px 14px; font-size: 15px; }
+}
